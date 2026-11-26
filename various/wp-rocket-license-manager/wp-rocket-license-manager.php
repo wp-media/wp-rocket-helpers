@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WP Rocket - License Manager
  * Description: Safely switch your license email and API Key preserving the current plugin settings.
- * Version: 1.1.8
+ * Version: 1.1.9
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author: WP Rocket Support Team
@@ -15,6 +15,7 @@ const WPRLM_CREDENTIALS_OPTION = 'wprlm_credentials';
 const WPRLM_PAGE_SLUG          = 'wprlm-license-manager';
 const WPRLM_BOOTSTRAP_FILENAME = 'wp-rocket-license-manager-bootstrap.php';
 const WPRLM_BOOTSTRAP_MARKER   = 'WP Rocket License Manager bootstrap';
+const WPRLM_NOTICE_PREFIX     = 'wprlm_notice_';
 
 /**
  * Get the bundled and installed bootstrap paths.
@@ -137,12 +138,43 @@ function wprlm_remove_bootstrap() {
 }
 
 /**
+ * Delete pending helper notices from the current site's transient store.
+ *
+ * @return void
+ */
+function wprlm_clear_notices() {
+	// Use WordPress APIs so cleanup also reaches persistent object caches.
+	$batch_size = 100;
+	$offset     = 0;
+
+	do {
+		$user_ids = get_users(
+			[
+				'blog_id' => 0,
+				'fields'  => 'ID',
+				'orderby' => 'ID',
+				'order'   => 'ASC',
+				'number'  => $batch_size,
+				'offset'  => $offset,
+			]
+		);
+
+		foreach ( $user_ids as $user_id ) {
+			delete_transient( WPRLM_NOTICE_PREFIX . $user_id );
+		}
+
+		$offset += $batch_size;
+	} while ( count( $user_ids ) === $batch_size );
+}
+
+/**
  * Deactivation stops early constant loading but preserves validated settings.
  *
  * @return void
  */
 function wprlm_deactivate() {
 	wprlm_remove_bootstrap();
+	wprlm_clear_notices();
 }
 register_deactivation_hook( __FILE__, 'wprlm_deactivate' );
 
@@ -152,7 +184,7 @@ register_deactivation_hook( __FILE__, 'wprlm_deactivate' );
  * @return void
  */
 function wprlm_uninstall() {
-	wprlm_remove_bootstrap();
+	wprlm_deactivate();
 	delete_option( WPRLM_CREDENTIALS_OPTION );
 }
 register_uninstall_hook( __FILE__, 'wprlm_uninstall' );
@@ -325,7 +357,7 @@ function wprlm_mask_key( $key ) {
  * @return array{type:string,message:string}|null
  */
 function wprlm_get_notice() {
-	$key    = 'wprlm_notice_' . get_current_user_id();
+	$key    = WPRLM_NOTICE_PREFIX . get_current_user_id();
 	$notice = get_transient( $key );
 
 	delete_transient( $key );
@@ -349,7 +381,7 @@ function wprlm_get_notice() {
  */
 function wprlm_set_notice( $type, $message ) {
 	set_transient(
-		'wprlm_notice_' . get_current_user_id(),
+		WPRLM_NOTICE_PREFIX . get_current_user_id(),
 		[
 			'type'    => 'success' === $type ? 'success' : 'error',
 			'message' => $message,
@@ -679,6 +711,9 @@ function wprlm_handle_update() {
 		wprlm_set_notice( 'error', 'The license was valid, but the helper credentials could not be saved. The previous WP Rocket settings were restored.' );
 		wprlm_redirect_to_page();
 	}
+
+	// Successful validation can recover from a previous user-data rejection.
+wi	delete_transient( 'wp_rocket_licence_rejected' );
 
 	wprlm_set_notice( 'success', 'The WP Rocket license was validated and changed. Existing WP Rocket settings were preserved.' );
 	wprlm_redirect_to_page();

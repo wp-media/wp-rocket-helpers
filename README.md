@@ -355,6 +355,7 @@ The helpers are grouped by feature. Each name links to its folder, where you can
 | [WP Rocket \| Remove Toolbar Menu](various/wp-rocket-remove-toolbar-menu/) | Removes the WP Rocket menu from the WordPress toolbar (admin bar). |
 | [WP Rocket \| Reset White Label](various/wp-rocket-reset-white-label/) | Resets White Label options to default values. |
 | [WP Rocket \| Settings Access](various/wp-rocket-settings-access/) | Allows access to WP Rocket’s settings for other user roles than Administrators. |
+| [WP Rocket \| Mitigate CVE-2026-125812](various/wp-rocket-mitigate-cve-2026-125812/) | Turns off CSS background LazyLoad and Google Fonts self-hosting on WP Rocket versions below 3.24.2. |
 | [WP Rocket \| Disable SSL Certificate Validation](various/wp-rocket-sslverify-off/) | Disable SSL Certificate Validation for wp_remote_get requests in WP Rocket by setting sslverify to false. |
 | [WP Rocket \| TMP Directory](various/wp-rocket-tmp-dir/) | Sets a custom tmp directory for WP Rocket. |
 | [WP Rocket - Update Notification Recovery](various/wp-rocket-update-notification-recovery/) | Recovers WP Rocket update notifications and licensed downloads on single-site and Multisite installations. |

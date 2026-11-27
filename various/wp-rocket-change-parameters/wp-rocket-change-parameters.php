@@ -48,6 +48,9 @@ add_action( 'plugins_loaded', function() {
             //RUCSS BATCH SIZE
             'rocket_saas_pending_jobs_cron_rows_count' => 25,
 
+            //RUCSS MAXIMUM NUMBER OF PENDING AND IN-PROGRESS JOBS
+            'rocket_saas_max_pending_jobs' => 25,
+
  
             //RUCSS CRON INTERVAL
             'rocket_saas_pending_jobs_cron_interval' => 120,
@@ -61,8 +64,10 @@ add_action( 'plugins_loaded', function() {
         // Must be a positive integer
         $configs['rocket_preload_delay_between_requests'] = absint( $configs['rocket_preload_delay_between_requests'] * 1000000 );
 
-        // Set the value for the old filter in case version prior to 3.16 used
+        // Map the legacy filters used before WP Rocket 3.16.
         $configs['rocket_rucss_pending_jobs_cron_rows_count'] = $configs['rocket_saas_pending_jobs_cron_rows_count'];
+        $configs['rocket_rucss_max_pending_jobs'] = $configs['rocket_saas_max_pending_jobs'];
+        $configs['rocket_rucss_pending_jobs_cron_interval'] = $configs['rocket_saas_pending_jobs_cron_interval'];
 
         return $configs;
     }
@@ -110,6 +115,14 @@ add_action( 'plugins_loaded', function() {
         add_filter( 'rocket_saas_pending_jobs_cron_rows_count', __NAMESPACE__ . '\set_custom_parameter' );
     } else {
         add_filter( 'rocket_rucss_pending_jobs_cron_rows_count', __NAMESPACE__ . '\set_custom_parameter' );
+    }
+
+
+    // Set the maximum number of Remove Unused CSS pending and in-progress jobs
+    if ( $is_after_atf_introduced ) {
+        add_filter( 'rocket_saas_max_pending_jobs', __NAMESPACE__ . '\set_custom_parameter' );
+    } else {
+        add_filter( 'rocket_rucss_max_pending_jobs', __NAMESPACE__ . '\set_custom_parameter' );
     }
 
 

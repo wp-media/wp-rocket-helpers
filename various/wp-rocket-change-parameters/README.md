@@ -63,12 +63,20 @@ This helper can also be used to speed up the "Preload" and "Remove Unused CSS" p
 
 <br>
 
+<h2>rocket_saas_max_pending_jobs</h2>
+
+- RUCSS MAXIMUM NUMBER OF PENDING AND IN-PROGRESS JOBS
+  - This helper sets the limit to 25 jobs. Before WP Rocket 3.16, it uses `rocket_rucss_max_pending_jobs`.
+
+<br>
+
 <h2>rocket_saas_pending_jobs_cron_interval</h2>
 
 <img style="margin-top:0;margin-bottom:0;" src="https://imagizer.imageshack.com/v2/640x480q70/922/Lj0GHX.png"><br>
 
 - RUCSS CRON INTERVAL
   - Sets the desired cron interval for pending jobs in seconds. Default is 60, this helper sets it to 120 seconds.
+  - Before WP Rocket 3.16, the helper applies the same interval through `rocket_rucss_pending_jobs_cron_interval`.
   - It is the pause that will be applied between processing batches. 
   - Setting a higher value allows the server to have more time to rest between processing batches.
 

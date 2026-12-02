@@ -1,0 +1,9 @@
+{
+	"_comment": "Hand-maintained additions to manifest.json. Keys are helper slugs. Supported: title, description, needs_editing, conflicts, hidden, tested_wp_rocket, tested_wordpress. Conflicts are symmetrical, declare them once.",
+	"wp-rocket-htaccess-www-nonwww": {
+		"conflicts": [ "wp-rocket-htaccess-nonwww-www" ]
+	},
+	"wp-rocket-htaccess-trailing-slash": {
+		"conflicts": [ "wp-rocket-htaccess-remove-trailing-slash" ]
+	}
+}

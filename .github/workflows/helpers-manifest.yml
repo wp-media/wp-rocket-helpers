@@ -1,0 +1,51 @@
+name: Helpers manifest
+
+# Rebuilds manifest.json (read by the WP Rocket Helpers Hub plugin) whenever a helper changes.
+on:
+  push:
+    branches: [master]
+    paths:
+      - '**.zip'
+      - '**.php'
+      - '**/README.md'
+      - 'manifest-overrides.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: helpers-manifest
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: zip
+          coverage: none
+
+      # ZIP URLs in the manifest are pinned to the pushed commit, so each URL always matches its checksum.
+      - name: Build manifest
+        run: php bin/build-manifest.php --report=manifest-report.md
+
+      - name: Show report
+        run: cat manifest-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      # manifest.json is not in the trigger paths, so this commit does not start the workflow again.
+      - name: Commit manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json manifest-report.md
+          if git diff --cached --quiet; then
+            echo "Manifest unchanged."
+          else
+            git commit -m "Update helpers manifest"
+            git push
+          fi

@@ -1,6 +1,6 @@
 # Helpers manifest report
 
-174 helpers listed, 61 things to look at. Commit `404507f966046b5e7245f40440b99a650840a3cf`.
+175 helpers listed, 61 things to look at. Commit `df1b56254978925821d93bbd153a1f1e5b3de8bc`.
 
 
 ## Duplicate ZIP: "…" is already provided by another ZIP. Skipped.

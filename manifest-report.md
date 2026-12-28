@@ -1,6 +1,6 @@
 # Helpers manifest report
 
-175 helpers listed, 61 things to look at. Commit `df1b56254978925821d93bbd153a1f1e5b3de8bc`.
+176 helpers listed, 62 things to look at. Commit `49487eaa7281968bf25949d7b6fb29acd576270d`.
 
 
 ## Duplicate ZIP: "…" is already provided by another ZIP. Skipped.
@@ -32,6 +32,7 @@
 
 ## README has no "…" WP Rocket version.
 
+- `compatibility/wp-rocket-compat-wp-cerber-beacon/wp-rocket-compat-wp-cerber-beacon.zip` — README has no "Last tested with" WP Rocket version.
 - `lazyload/wp-rocket-custom-lazyload-placeholder/wp-rocket-custom-lazyload-placeholder.zip` — README has no "Last tested with" WP Rocket version.
 - `lazyload/wp-rocket-enable-native-lazyload/wp-rocket-enable-native-lazyload.zip` — README has no "Last tested with" WP Rocket version.
 - `lazyload/wp-rocket-exclude-x-first-images-by-attribute/wp-rocket-exclude-x-first-images-by-attribute.zip` — README has no "Last tested with" WP Rocket version.

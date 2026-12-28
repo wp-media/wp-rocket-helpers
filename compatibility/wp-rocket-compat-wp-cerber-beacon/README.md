@@ -9,8 +9,6 @@ Adds the `wpr-saas-no-intercept: true` header to WP Rocket's `rocket_check_beaco
 3. Clear any additional page caches (e.g. hosting or CDN cache). The helper clears WP Rocket's page cache on activation and deactivation.
 4. Visit a cached page that still requires performance hints data as a logged-out visitor and check the browser's Network panel. The `rocket_check_beacon` POST request to `admin-ajax.php` should include `wpr-saas-no-intercept: true` and return a successful JSON response.
 
-Deactivate and remove the helper when WP Rocket includes the required header natively. Clear any additional page caches after removal.
-
 Documentation:
 * [Configuring exceptions for the anti-spam engine](https://wpcerber.com/antispam-exception-for-specific-http-request/)
 
